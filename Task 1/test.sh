@@ -1,5 +1,5 @@
 API_URL="http://localhost:8080/Assessment%20Test%20Fomotoko/Task%201/api.php"
-TOTAL_REQUESTS=9
+TOTAL_REQUESTS=10
 
 echo "Pengujian dimulai!"
 

@@ -8,14 +8,14 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $err) {
     http_response_code(500);
-    echo json_encode(["msg" => "koneksi database error"]);
+    echo json_encode(["msg" => "Koneksi Database Error"]);
     exit();
 }
 
 // method post
 if ($_SERVER['REQUEST_METHOD'] != 'POST') {
     http_response_code(405);
-    echo json_encode(["error" => "hanya menerima method POST"]);
+    echo json_encode(["error" => "Hanya Menerima Method POST"]);
     exit;
 }
 
@@ -28,7 +28,7 @@ $qty = isset($data['quantity']) ? $data['quantity'] : 1;
 
 if ($productId == null) {
     http_response_code(400);
-    echo json_encode(["error" => "product_id wajib diisi"]);
+    echo json_encode(["error" => "product_id Wajib Diisi"]);
     exit();
 }
 
@@ -41,11 +41,11 @@ try {
     $prod = $q->fetch(PDO::FETCH_ASSOC);
 
     if (!$prod) {
-        throw new Exception("product tidak ditemukan", 404);
+        throw new Exception("Product Tidak Ditemukan", 404);
     }
 
     if ($prod['quantity'] < $qty) {
-        throw new Exception("stock habis", 400);
+        throw new Exception("Stock Habis", 400);
     }
 
     // mengurangi stok
@@ -65,8 +65,8 @@ try {
 
     http_response_code(201);
     echo json_encode([
-        "status" => "pesanan berhasil",
-        "sisa stock" => $sisa
+        "Status" => "Pesanan Berhasil",
+        "Sisa Stock" => $sisa
     ]);
 
 } catch (Exception $e) {
@@ -78,6 +78,6 @@ try {
     }
     
     http_response_code($errCode);
-    echo json_encode(["pesanan gagal" => $e->getMessage()]);
+    echo json_encode(["Pesanan Gagal" => $e->getMessage()]);
 }
 ?>
